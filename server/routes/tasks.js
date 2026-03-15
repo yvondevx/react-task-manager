@@ -47,7 +47,10 @@ router.put('/:id', auth, async (req, res) => {
   try {
     let task = await Task.findById(req.params.id);
     if (!task) return res.status(404).json({ msg: 'Task not found' });
-    if (task.user.toString() !== req.user.id) return res.status(401).json({ msg: 'Not authorized' });
+    // Ensure task has a user and the user is authorized
+    if (!task.user || task.user.toString() !== req.user.id) {
+      return res.status(401).json({ msg: 'Not authorized' });
+    }
     task = await Task.findByIdAndUpdate(req.params.id, { $set: taskFields }, { new: true });
     res.json(task);
   } catch (err) {
@@ -63,8 +66,11 @@ router.delete('/:id', auth, async (req, res) => {
   try {
     let task = await Task.findById(req.params.id);
     if (!task) return res.status(404).json({ msg: 'Task not found' });
-    if (task.user.toString() !== req.user.id) return res.status(401).json({ msg: 'Not authorized' });
-    await Task.findByIdAndRemove(req.params.id);
+    // Ensure task has a user and the user is authorized
+    if (!task.user || task.user.toString() !== req.user.id) {
+      return res.status(401).json({ msg: 'Not authorized' });
+    }
+    await Task.deleteOne({ _id: req.params.id });
     res.json({ msg: 'Task removed' });
   } catch (err) {
     console.error(err.message);

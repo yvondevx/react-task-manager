@@ -22,6 +22,12 @@ A full-stack task management application built with React, Node.js, and MongoDB.
 - Node.js
 - MongoDB (running on localhost:27017)
 
+You need a running MongoDB instance on `localhost:27017`. Here are a few ways to start one:
+
+- **macOS (with Homebrew):** `brew services start mongodb-community`
+- **Windows (as a service):** Open the Services app, find "MongoDB Server", and click "Start". Or run `net start MongoDB` from an administrator command prompt.
+- **Linux (with systemd):** `sudo systemctl start mongod`
+
 ### Installation
 
 1. Clone the repository
@@ -29,11 +35,13 @@ A full-stack task management application built with React, Node.js, and MongoDB.
    ```
    cd server
    npm install
+   cd ..
    ```
 3. Install frontend dependencies:
    ```
-   cd ../client
+   cd client
    npm install
+   cd ..
    ```
 
 ### Environment Variables
@@ -47,38 +55,40 @@ JWT_SECRET=your_jwt_secret
 
 ### Running the Application
 
-1. Start the backend server:
-   ```
-   cd server
-   npm start
-   ```
-2. (Optional) Seed a default user:
+1. (Optional) Seed a default user:
 
    ```
    cd server
    npm run seed
+   cd ..
    ```
 
    Or, to reset the database and seed fresh:
 
    ```
+   cd server
    npm run fresh-seed
+   cd ..
    ```
 
    To rollback (remove the seed user):
 
    ```
+   cd server
    npm run rollback
+   cd ..
    ```
 
    This creates/removes a user:
    - Email: `yvon@dev.com`
    - Password: `1`
 
-3. Start the frontend:
-   ```
-   cd ../client
-   npm start
+2. Start the application:
+
+   ```bash
+   # Make the script executable
+   chmod +x start.sh
+   ./start.sh
    ```
 
 The app will be available at `http://localhost:3000` for the frontend and `http://localhost:5000` for the backend.
